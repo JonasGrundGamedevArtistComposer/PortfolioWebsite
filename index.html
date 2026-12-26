@@ -71,8 +71,8 @@
 
           <div class="hero__text">
             <h1 class="hero__name hero__intro" id="hero-name" style="--i:1">Jonas Grund</h1>
-            <p class="hero__headline hero__intro" style="--i:2">Game developer &amp; systems architect. I build the systems a world runs on — and how it looks, plays, and sounds.</p>
-            <p class="hero__lede hero__intro hero__intro--fade" style="--i:3">In Godot&nbsp;4 and GDScript&nbsp;2.0 I build voxel/SDF terrain, an FFT ocean, orbital trajectory prediction, and tactical gameplay — then profile them against the frame budget. I also make the 3D models and write the music.</p>
+            <p class="hero__headline hero__intro" style="--i:2">Game developer &amp; systems architect. I build the systems a world runs on, and how it looks, plays, and sounds.</p>
+            <p class="hero__lede hero__intro hero__intro--fade" style="--i:3">In Godot&nbsp;4 and GDScript&nbsp;2.0 I build voxel/SDF terrain, an FFT ocean, orbital trajectory prediction, and tactical gameplay, then profile them against the frame budget. I also make the 3D models and write the music.</p>
 
             <ul class="disciplines hero__intro hero__intro--fade" style="--i:4" aria-label="Disciplines">
               <li>Graphics</li>
@@ -113,7 +113,7 @@
         <header class="reveal">
           <p class="project__index">Project A · Flagship</p>
           <h3 class="project__title" id="pa-title">Voxel &amp; Ocean World</h3>
-          <p class="project__summary">An open, diggable world with a stylized FFT ocean. SDF terrain sits on a voxel material grid, so every dug cell keeps its material — and all chunks share one material, built directly on Godot's RenderingServer.</p>
+          <p class="project__summary">An open, diggable world with a stylized FFT ocean. SDF terrain sits on a voxel material grid, so every dug cell keeps its material. All chunks share one material, built directly on Godot's RenderingServer.</p>
           <dl class="meta">
             <div><dt>Role</dt><dd>Solo · engine &amp; rendering</dd></div>
             <div><dt>Stack</dt><dd>Godot 4.3+ · Forward+ · GDScript 2.0 · Godot shaders · GLSL compute</dd></div>
@@ -133,7 +133,7 @@
 
         <!-- Metrics: edit the values here; remove data-todo once a value is measured. -->
         <ul class="metrics reveal" aria-label="Key measurements">
-          <li class="metric"><span class="metric__value">1</span><span class="metric__label">Terrain draw call — all chunks share one material</span></li>
+          <li class="metric"><span class="metric__value">1</span><span class="metric__label">Terrain draw call, all chunks share one material</span></li>
           <li class="metric"><span class="metric__value" data-todo>— ms</span><span class="metric__label">GPU frame time, ocean + terrain</span></li>
           <li class="metric"><span class="metric__value" data-todo>—</span><span class="metric__label">Textures in the Texture2DArray</span></li>
         </ul>
@@ -147,8 +147,8 @@
             <div class="case__body">
               <div class="ps">
                 <div class="ps__item"><span class="ps__label">Problem</span><p>My first ocean summed a handful of Gerstner waves. It was cheap, but repetitive and flat up close — and adding more waves for detail quickly increases vertex-processing cost.</p></div>
-                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>Replaced it with an FFT ocean: a few GLSL compute shaders build the spectrum and transform it into displacement and normal maps every frame — thousands of waves at a fixed cost, so fidelity and performance go up together.</p></div>
-                <div class="ps__item"><span class="ps__label">Problem</span><p>Physically driven surfaces still produce artifacts — tiling, harsh normal sparkle, noisy foam — that pull the eye away from the scene.</p></div>
+                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>Replaced it with an FFT ocean: a few GLSL compute shaders build the spectrum and transform it into displacement and normal maps every frame, thousands of waves at a fixed cost, so fidelity and performance go up together.</p></div>
+                <div class="ps__item"><span class="ps__label">Problem</span><p>Physically driven surfaces still produce artifacts, tiling, harsh normal sparkle, noisy foam, that pull the eye away from the scene.</p></div>
                 <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>The surface shading is deliberately stylized and cheats a little where it helps: artifacts are softened before they reach the image, so the ocean reads as calm, believable water and keeps the player immersed.</p></div>
                 <p class="ps__keys"><span>Key techniques</span> GLSL compute shaders · ocean spectrum + FFT · displacement &amp; normal maps · stylized surface shading · artifact suppression</p>
               </div>
@@ -169,9 +169,9 @@
             </div>
             <div class="case__body">
               <div class="ps">
-                <div class="ps__item"><span class="ps__label">Problem</span><p>An SDF encodes distance to a surface, not what it's made of. Separate meshes or materials per terrain type multiply draw calls — and digging still has to reveal the right material underneath.</p></div>
+                <div class="ps__item"><span class="ps__label">Problem</span><p>An SDF encodes distance to a surface, not what it's made of. Separate meshes or materials per terrain type multiply draw calls and digging still has to reveal the right material underneath.</p></div>
                 <!-- TODO(owner): add chunk size, meshing thread (e.g. WorkerThreadPool) and remesh time per edit. -->
-                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>A parallel voxel grid stores material IDs. For every emitted triangle, the mesher repeats one ID across the CUSTOM0 values of all three vertices; a flat varying then picks the matching layer of one Texture2DArray. Every chunk is created directly on Godot's RenderingServer and shares that single material — the whole terrain renders in one draw call.</p></div>
+                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>A parallel voxel grid stores material IDs. For every emitted triangle, the mesher repeats one ID across the CUSTOM0 values of all three vertices; a flat varying then picks the matching layer of one Texture2DArray. Every chunk is created directly on Godot's RenderingServer and shares that single material, the whole terrain renders in one draw call.</p></div>
                 <p class="ps__keys"><span>Key techniques</span> SDF meshing · parallel voxel material grid · per-triangle IDs in CUSTOM0 · Texture2DArray · RenderingServer · triplanar mapping</p>
               </div>
               <figure class="panel panel--gif" role="img" aria-label="Animated preview placeholder: digging reveals voxel materials">
@@ -192,7 +192,7 @@
             <div class="case__body">
               <div class="ps">
                 <div class="ps__item"><span class="ps__label">Problem</span><p>Volumetric-looking skies usually mean extra geometry or heavy fog volumes that fight with the ocean and terrain shading.</p></div>
-                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>A CompositorEffect raymarches clouds on the GPU after transparency, straight into the camera's color buffer — no scene geometry, toggleable per camera.</p></div>
+                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>A CompositorEffect raymarches clouds on the GPU after transparency, straight into the camera's color buffer, no scene geometry, toggleable per camera.</p></div>
                 <p class="ps__keys"><span>Key techniques</span> CompositorEffect · post-transparent render callback · GPU raymarching · per-camera toggle</p>
               </div>
               <figure class="panel panel--gif" role="img" aria-label="Animated preview placeholder: compositor clouds">
@@ -238,7 +238,7 @@
         </div>
 
         <ul class="features reveal" aria-label="Feature set">
-          <li class="feature"><h4>Movement</h4><p>DayZ-inspired inertia system — believable speed, acceleration, and weight, with the original's bugs fixed and polished beyond DayZ.</p></li>
+          <li class="feature"><h4>Movement</h4><p>DayZ-inspired inertia system. Believable speed, acceleration, and weight, polished beyond DayZ.</p></li>
           <li class="feature"><h4>Gunplay</h4><p>Recoil curves, ADS transitions, spread, and sway tuned as one handling model.</p></li>
           <li class="feature"><h4>Grid inventory</h4><p>Tarkov-style shaped items, rotation, and nested containers.</p></li>
           <li class="feature"><h4>Rigidbody building</h4><p>Voxel-grid building on rigidbodies, with exact placement at any orientation.</p></li>
@@ -255,8 +255,8 @@
             </div>
             <div class="case__body">
               <div class="ps">
-                <div class="ps__item"><span class="ps__label">Problem</span><p>Default character controllers start and stop instantly. That feels like a camera on rails, not a person carrying gear — and it breaks the grounded tone a tactical shooter depends on.</p></div>
-                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>An inertia system drives every movement state: speed builds up and bleeds off over time, direction changes carry momentum, and walking, jogging, and sprinting each have their own believable top speed and acceleration curve. Directly inspired by DayZ's inertia movement — and on top of that, I fixed the known bugs of the original, so through polishing it surpasses DayZ's implementation.</p></div>
+                <div class="ps__item"><span class="ps__label">Problem</span><p>Default character controllers start and stop instantly. That feels like a camera on rails, not a person carrying gear and it breaks the grounded tone a tactical shooter depends on.</p></div>
+                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>An inertia system drives every movement state: speed builds up and bleeds off over time, direction changes carry momentum, and walking, jogging, and sprinting each have their own believable top speed and acceleration curve.</p></div>
                 <p class="ps__keys"><span>Key techniques</span> Acceleration &amp; deceleration curves · momentum on direction changes · per-state speed limits · grounded camera feel</p>
               </div>
               <figure class="panel panel--gif" role="img" aria-label="Animated preview placeholder: character accelerating, turning, and stopping with inertia">
@@ -276,7 +276,7 @@
             </div>
             <div class="case__body">
               <div class="ps">
-                <div class="ps__item"><span class="ps__label">Problem</span><p>Shaped items, rotation, and containers inside containers: placement has to reject overlaps and out-of-bounds drops consistently — live, while dragging.</p></div>
+                <div class="ps__item"><span class="ps__label">Problem</span><p>Shaped items, rotation, and containers inside containers: placement has to reject overlaps and out-of-bounds drops consistently while dragging.</p></div>
                 <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>Each container owns a flat occupancy grid. Placement bounds-checks the rotated footprint, then scans only the cells it covers; nested containers keep independent grids.</p></div>
                 <p class="ps__keys"><span>Key techniques</span> Flat occupancy grid · canonical rotated footprints · validate-before-commit placement · nested container grids</p>
               </div>
@@ -324,7 +324,7 @@
         <header class="reveal">
           <p class="project__index">Project C</p>
           <h3 class="project__title" id="pc-title">Planetary Rocket Sim &amp; Trajectory Prediction</h3>
-          <p class="project__summary">A rocket flies through the gravity of a sun and three planets. Only the rocket is simulated as a physics body; the planets move kinematically with real mass and size. What mattered was the rocket's path — predicted ahead by my own fixed-step integrator, no patched-conics shortcuts.</p>
+          <p class="project__summary">A rocket flies through the gravity of a sun and three planets. Only the rocket is simulated as a physics body; the planets move kinematically with real mass and size. What mattered was the rocket's path, predicted ahead by my own fixed-step integrator, no patched-conics shortcuts.</p>
           <dl class="meta">
             <div><dt>Role</dt><dd>Solo · physics &amp; tooling</dd></div>
             <div><dt>Stack</dt><dd>Godot 4 · GDScript 2.0</dd></div>
@@ -351,7 +351,7 @@
             <div class="case__body">
               <div class="ps">
                 <div class="ps__item"><span class="ps__label">Problem</span><p>The planets keep moving while the rocket flies, so the gravity it will feel an hour from now is not the gravity it feels now. The hard part was working out how to precompute the physics for every future timestep so the trajectory has the right shape at every point along the line.</p></div>
-                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>The predictor steps forward in time: for each future step it places every planet where it will be at that moment, sums their gravity on the rocket, and integrates with the same fixed timestep as the live simulation — so the drawn path and the real flight agree.</p></div>
+                <div class="ps__item ps__item--solution"><span class="ps__label">Solution</span><p>The predictor steps forward in time: for each future step it places every planet where it will be at that moment, sums their gravity on the rocket, and integrates with the same fixed timestep as the live simulation, so the drawn path and the real flight agree.</p></div>
                 <p class="ps__keys"><span>Key techniques</span> Per-timestep look-ahead · planet positions evaluated at future time · shared fixed-step integrator · no patched conics</p>
               </div>
               <figure class="panel panel--gif" role="img" aria-label="Animated preview placeholder: predicted orbit line updating during a burn">
@@ -453,7 +453,7 @@
       <header class="section-head reveal">
         <p class="label">03 — Audio</p>
         <h2 class="section-title" id="audio-title">Music &amp; sound</h2>
-        <p class="section-intro">I write the music for my own projects. Themes, loops, and ambiences — composed, produced, and mixed myself.</p>
+        <p class="section-intro">I write the music for my own projects. Themes, loops, and ambiences. Composed, produced, and mixed myself.</p>
       </header>
 
       <!-- To add a track: copy an <li>, set data-src (file in assets/audio/), title, context and duration. -->
@@ -531,21 +531,21 @@
         <h2 class="section-title" id="contact-title">I build systems that hold up — under the profiler and in the player's hands.</h2>
       </header>
       <div class="reveal">
-        <a class="contact__mail" href="mailto:hello@example.com">hello@example.com</a>
+        <a class="contact__mail" href="mailto:JonasGrund2205@outlook.de">JonasGrund2205@outlook.de</a>
         <nav class="contact__links" aria-label="Profiles">
           <a href="https://github.com/JonasGrundGamedevArtistComposer" rel="me noopener" target="_blank"><span>GitHub<span class="visually-hidden"> (opens in a new tab)</span></span><span>@JonasGrundGamedevArtistComposer</span></a>
           <!-- When the PDF exists: <a href="assets/resume.pdf" download><span>Résumé</span><span>PDF</span></a> -->
           <span class="is-soon"><span>Résumé</span><span>PDF · soon</span></span>
         </nav>
       </div>
-      <p class="contact__coda reveal">Built from the frame budget already in mind.</p>
+      <p class="contact__coda reveal">Built with the frame budget already in mind.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <span>© <span data-year>2026</span> Jonas Grund</span>
-      <a href="mailto:hello@example.com">hello@example.com</a>
+      <a href="mailto:JonasGrund2205@outlook.de">JonasGrund2205@outlook.de</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
